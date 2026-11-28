@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>MAJMAUL BAHRAIN — Rihlah Imersif Tafsir Tarbawi</title>
+<meta name="description" content="Rihlah imersif VR, AR, dan Generative AI untuk MK Tafsir Tarbawi, Prodi PAI Universitas Sunan Gresik.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="aframe.min.js"></script>
+<style>
+  .sambut{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:linear-gradient(135deg,rgba(11,31,75,.45),rgba(29,78,216,.28),rgba(34,211,238,.3));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .sambut.tutup{display:none}
+  .sbox{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(180deg,#FFFFFF 0%,#EFF6FF 100%);border-radius:26px;border:3px solid #fff;box-shadow:0 30px 80px rgba(11,31,75,.55);animation:muncul .35s ease}
+  .shero{position:relative;overflow:hidden;display:flex;gap:16px;align-items:flex-start;padding:24px;background:linear-gradient(120deg,#22D3EE 0%,#0EA5E9 28%,#2563EB 62%,#0B1F4B 100%);color:#fff}
+  .shero::before,.shero::after{content:"";position:absolute;border-radius:50%}
+  .shero::before{width:240px;height:240px;right:-80px;top:-110px;background:rgba(255,255,255,.18)}
+  .shero::after{width:140px;height:140px;right:140px;bottom:-90px;background:rgba(245,192,74,.35)}
+  .shero>*{position:relative}
+  .ombak{position:absolute!important;left:0;right:0;bottom:-2px;height:26px;opacity:.55}
+  .slogo{flex:0 0 auto;width:62px;height:62px;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(11,31,75,.3);display:grid;place-items:center;font-size:32px}
+  .skecil{font-size:12px;font-weight:700;color:#E0F2FE;letter-spacing:.2px}
+  .shero h1{margin:2px 0 4px;font-size:clamp(28px,5.2vw,44px);letter-spacing:1px;color:#fff;text-shadow:0 3px 14px rgba(11,31,75,.45)}
+  .shero h1 em{font-style:normal;color:#FDE68A}
+  .shero p{margin:0;font-size:15px;color:#F0F9FF;text-shadow:0 1px 6px rgba(11,31,75,.35)}
+  .sisi{padding:18px 24px 22px}
+  .sisi h3{margin:0 0 6px;color:#1D4ED8;font-size:16px}
+  .sisi ul{margin:0 0 14px;padding-left:20px;font-size:14px;color:#1E293B}
+  .sisi li{margin:4px 0}
+  .sisi .chip{background:linear-gradient(135deg,#DBEAFE,#CFFAFE);color:#1E3A8A}
+  .smode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .smod{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;text-decoration:none;border:0;border-radius:18px;padding:14px 16px;color:#fff;font:inherit;cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
+  .smod::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-25px;top:-30px;background:rgba(255,255,255,.2)}
+  .smod:hover{transform:translateY(-3px)}
+  .smod>span{font-size:28px}
+  .smod b{font-size:16px}
+  .smod small{color:rgba(255,255,255,.93);font-size:12.5px}
+  .m1{background:linear-gradient(135deg,#3B82F6,#1D4ED8 55%,#1E3A8A);box-shadow:0 12px 26px -12px #1D4ED8}
+  .m2{background:linear-gradient(135deg,#22D3EE,#0891B2);box-shadow:0 12px 26px -12px #0891B2}
+  .m3{background:linear-gradient(135deg,#FCD34D,#F59E0B);box-shadow:0 12px 26px -12px #D97706;color:#3B2A05}
+  .m3 small{color:#5B3B05!important}
+  .m4{background:linear-gradient(135deg,#6366F1,#312E81);box-shadow:0 12px 26px -12px #4338CA}
+  .kontrol{margin-top:14px;font-size:12.5px;color:#1E3A8A;background:linear-gradient(135deg,#EFF6FF,#ECFEFF);border-radius:12px;padding:10px 12px}
+  .dalil-sambut{margin:0 0 14px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#EFF6FF,#FEF9C3);text-align:center;border:1px solid #BFDBFE}
+  .dalil-sambut .arab{font-size:22px;line-height:1.9;color:#0B1F4B}
+  @media (max-width:520px){.shero{flex-direction:column;gap:8px;padding:16px}.slogo{width:44px;height:44px;font-size:24px}.shero p{font-size:14px}.sisi{padding:14px}.sisi ul{font-size:13px}.smod{padding:10px}.smod>span{font-size:22px}.smod b{font-size:14px}.smod small{font-size:11.5px}.dalil-sambut .arab{font-size:18px}}
+  body.sambut-buka .fab{display:none}
+</style>
+</head>
+<body class="imersif sambut-buka">
+
+<div class="sambut" id="mulai">
+  <div class="sbox" role="dialog" aria-modal="true" aria-labelledby="judul-sambut">
+    <div class="shero">
+      <div class="slogo">🌊</div>
+      <div>
+        <span class="skecil">Tafsir Tarbawi (AI3B23) · Prodi PAI · Universitas Sunan Gresik</span>
+        <h1 id="judul-sambut">MAJMAUL <em>BAHRAIN</em></h1>
+        <p>Rihlah imersif di pertemuan dua laut: jelajahi pulau ilmu berisi 10 stasiun ayat pendidikan, hadirkan model tafsir di meja Anda lewat AR, dan berdialog dengan asisten AI <b class="nama-ai">Gus Adam</b>.</p>
+      </div>
+      <svg class="ombak" viewBox="0 0 760 26" preserveAspectRatio="none"><path d="M0 14 Q 47 0 95 14 T 190 14 T 285 14 T 380 14 T 475 14 T 570 14 T 665 14 T 760 14 V26 H0z" fill="#fff"/></svg>
+    </div>
+    <div class="sisi">
+      <div class="dalil-sambut"><div class="arab">هَلْ أَتَّبِعُكَ عَلَىٰ أَن تُعَلِّمَنِ مِمَّا عُلِّمْتَ رُشْدًا</div><small style="color:#1E3A8A">“Bolehkah aku mengikutimu agar engkau mengajarkan kepadaku ilmu yang benar yang telah diajarkan kepadamu?” — QS. Al-Kahfi [18]: 66</small></div>
+      <h3>🎯 Tujuan pembelajaran</h3>
+      <ul>
+        <li>Menjelaskan hakikat, metode, corak Tafsir Tarbawi serta konsep tarbiyah, ta‘līm, dan ta’dīb <span class="chip">CPMK 1</span></li>
+        <li>Menganalisis kandungan ayat-ayat pendidikan (Al-‘Alaq, Luqmān, Al-Isrā’, An-Naḥl, Al-Kahfi, Al-Ḥujurāt, Āli ‘Imrān, Al-Mujādilah) berdasarkan kitab tafsir <span class="chip">CPMK 2–3</span></li>
+        <li>Mengimplementasikan nilai-nilai Qur’ani dalam pembelajaran PAI kontemporer <span class="chip">CPMK 4</span></li>
+      </ul>
+      <div class="smode">
+        <button class="smod m1" id="masuk"><span>🥽</span><b>Masuk Pulau VR</b><small>10 stasiun ayat pendidikan 3D</small></button>
+        <a class="smod m2" href="ar.html"><span>📱</span><b>Meja Tafsir AR</b><small>rihlah Musa–Khidir, metode, darajat</small></a>
+        <a class="smod m3" href="materi.html"><span>📚</span><b>Materi & Latihan Soal</b><small>lab tafsir mauḍū‘ī, halaqah, kuis</small></a>
+        <button class="smod m4" id="b-chat"><span>👳🏻‍♂️</span><b>Tanya <span class="nama-ai">Gus Adam</span></b><small>AI tadabbur & roleplay kelas</small></button>
+      </div>
+      <div class="kontrol"><b>Cara menjelajah:</b> 💻 seret mouse + <b>W A S D</b> · 📱 gerakkan ponsel, ketuk stasiun, tombol <b>1–10</b> · 🥽 tekan ikon VR, tatap stasiun ±1,5 detik. Setiap ketukan pada stasiun menampilkan langkah tafsir berikutnya beserta animasinya.</div>
+    </div>
+  </div>
+</div>
+
+<a-scene id="scene" renderer="antialias: true; colorManagement: true" cursor="rayOrigin: mouse" raycaster="objects: .klik; far: 40" loading-screen="dotsColor: #22D3EE; backgroundColor: #0B1F4B" vr-mode-ui="enabled: true" device-orientation-permission-ui="enabled: true" fog="type: linear; color: #BFE9FF; near: 60; far: 230">
+  <a-entity id="langit" geometry="primitive: sphere; radius: 400" material="shader: flat; side: back"></a-entity>
+  <a-entity light="type: hemisphere; color: #F0F9FF; groundColor: #7DD3FC; intensity: 0.8"></a-entity>
+  <a-entity light="type: directional; color: #FFF7E0; intensity: 0.6" position="-10 16 8"></a-entity>
+  <a-entity id="laut"></a-entity>
+  <a-entity id="dunia"></a-entity>
+  <a-entity id="avatar" class="klik"></a-entity>
+  <a-entity id="rig" position="0 0.25 15">
+    <a-entity id="kamera" camera position="0 1.6 0" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 24"></a-entity>
+    <a-entity laser-controls="hand: right" raycaster="objects: .klik; far: 30; lineColor: #22D3EE"></a-entity>
+  </a-entity>
+</a-scene>
+
+<div class="hud">
+  <div class="hud-top">
+    <button class="pill" id="b-menu">☰ Menu</button>
+    <a class="pill" href="materi.html">📚 Materi & Soal</a>
+    <span class="pill biru">🌊 Majmaul Bahrain</span>
+    <button class="pill" id="b-suasana">🌊 Ombak: mati</button>
+    <a class="pill" href="ar.html">📱 Meja Tafsir AR</a>
+  </div>
+  <div class="petunjuk" id="petunjuk"></div>
+  <div class="info-panel" id="info"></div>
+  <div class="hud-bawah" id="nav"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="ai.js"></script>
+<script src="models.js"></script>
+<script src="pesisir.js"></script>
+<script src="vr.js"></script>
+</body>
+</html>
